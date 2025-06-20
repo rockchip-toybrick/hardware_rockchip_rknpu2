@@ -3,13 +3,17 @@ cc_prebuilt_library_shared {
     compile_multilib: "both",
 
     target: {
-	android_arm: {
+        android_arm: {
             srcs: ["Android/librknn_api/armeabi-v7a/librknnrt.so"],
-	},
+        },
         android_arm64: {
             srcs: ["Android/librknn_api/arm64-v8a/librknnrt.so"],
-	},
+        },
     },
+
+    export_include_dirs: [
+        "Android/librknn_api/include",
+    ],
 
     strip: {
         none: true,
